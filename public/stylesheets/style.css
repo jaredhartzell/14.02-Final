@@ -1,8 +1,84 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+/* Official Downtown Donuts brand colors */
+:root 
+{
+    --dark-green: #10291D;
+    --saffron: #F7C64A;
+    --seasalt: #F7F7F7;
+    --black: #000000;
+    --cool-gray: #7D7E9A;
 }
 
-a {
-  color: #00B7FF;
+/* Include padding and borders in element dimensions */
+* 
+{
+    box-sizing: border-box;
+}
+
+/* Global website styling */
+body 
+{
+    margin: 0;
+    background-color: var(--seasalt);
+    color: var(--black);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+}
+
+/* Shared header and footer styling */
+header, footer 
+{
+    background-color: var(--dark-green);
+    color: var(--seasalt);
+    padding: 20px;
+}
+
+/* Arrange the brand and navigation links horizontally */
+nav 
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Style the company name in the navigation */
+.brand 
+{
+    font-family: 'Italianno', cursive;
+    font-size: 36px;
+}
+
+/* Arrange navigation links horizontally and remove bullets */
+nav ul 
+{
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Style navigation links */
+nav a 
+{
+    color: var(--seasalt);
+    text-decoration: none;
+}
+
+/* Highlight links when hovered over or keyboard-focused */
+nav a:hover, nav a:focus-visible 
+{
+    color: var(--saffron);
+}
+
+/* Add spacing and minimum height to page content */
+main 
+{
+    min-height: 75vh;
+    padding: 40px;
+}
+
+/* Center the footer text */
+footer 
+{
+    text-align: center;
 }
