@@ -1,7 +1,48 @@
+//- Layout.pug is a shared template for every page on the site. 
+
 doctype html
-html
+html(lang=eng)
+
   head
-    title= title
+    meta(charset="UTF-8")
+    //- Allows proper scaling for mobile devices
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    //- Sets the browser tab title passed by the router (index.js)
+    title= title + ' | Downtown Donuts'
+    //- Links the external CSS stylesheet
     link(rel='stylesheet', href='/stylesheets/style.css')
+
+  //- Contains all visible website content
   body
-    block content
+    header
+      nav
+        //- Anchored brand name that links back to the homepage
+        a.brand(href='/') Downtown Donuts
+
+        //- Unordered list containing navigation links
+        ul
+          //- Home page link
+          li
+            a(href='/') Home
+
+          //- Menu page link
+          li
+            a(href='/menu') Menu
+
+          //- About page link
+          li
+            a(href='/about') About
+            
+          //- Comments page link
+          li
+            a(href='/comments') Comments
+
+    //- Contains the primary content of each page
+    main
+      block content
+
+    //- Shared footer displayed on every page
+    footer
+      p Downtown Donuts | Since 1992
+
+
