@@ -82,3 +82,27 @@ footer
 {
     text-align: center;
 }
+
+/* Responsive styling for mobile devices */
+@media (max-width: 768px) 
+{
+    /* Stack the brand above the navigation links */
+    nav 
+    {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    /* Allow navigation links to wrap onto additional rows */
+    nav ul 
+    {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Reduce content padding */
+    main 
+    {
+        padding: 20px;
+    }
+}
