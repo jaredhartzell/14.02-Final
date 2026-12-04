@@ -1,14 +1,36 @@
 //- Inherits the shared website layout
 extends layout
 
-//- Defines the content inserted into the layout
+//- Load the homepage stylesheet
+block styles
+  link(rel='stylesheet', href='/stylesheets/index.css')
+
+//- Defines the homepage content
 block content
 
-  //- Main heading for the homepage
-  h1 Welcome to Downtown Donuts
+  //- Main introductory section of the homepage
+  section.welcome-section
 
-  //- Brief introduction to the business
-  p Family-owned and serving our community since 1992.
+    //- Contains the introductory text and navigation buttons
+    div.welcome-content
 
-  //- Link directing visitors to the menu page
-  a(href='/menu') Explore Our Menu
+      //- Highlights the company's founding year
+      p.welcome-subtitle Family-owned since 1992
+
+      //- Main homepage heading
+      h1 Fresh mornings start here.
+
+      //- Brief introduction to the business
+      p.welcome-description Handcrafted donuts, fresh coffee, and a little hometown tradition.
+
+      //- Groups the two primary navigation buttons
+      div.welcome-buttons
+
+        //- Directs customers to the menu page
+        a.menu-button(href='/menu') View Menu
+
+        //- Directs customers to the online ordering section
+        a.order-button(href='#online-ordering') Order Online
+
+    //- Container for the future welcome section photograph
+    div.welcome-image
