@@ -1,5 +1,6 @@
 /* Arrange the welcome text and image side by side */
-.welcome-section {
+.welcome-section 
+{
     display: flex;
     align-items: center;
     gap: 40px;
@@ -9,39 +10,45 @@
 }
 
 /* Allocate space for the introductory content */
-.welcome-content {
+.welcome-content 
+{
     flex: 1;
 }
 
-/* Highlight the company's founding year */
-.welcome-subtitle {
+/* Company's founding year */
+.welcome-subtitle 
+{
     color: var(--saffron);
     font-size: 14px;
     text-transform: uppercase;
     letter-spacing: 2px;
 }
 
-/* Style the main homepage heading */
-.welcome-content h1 {
+/* Main homepage heading */
+.welcome-content h1 
+{
     font-size: 48px;
     margin: 20px 0;
 }
 
-/* Improve readability of the introductory text */
-.welcome-description {
+/* Introductory text */
+.welcome-description 
+{
     font-size: 18px;
     line-height: 1.6;
 }
 
 /* Arrange the two buttons horizontally */
-.welcome-buttons {
+.welcome-buttons 
+{
     display: flex;
     gap: 16px;
     margin-top: 30px;
 }
 
 /* Shared styling for both buttons */
-.welcome-buttons a {
+.welcome-buttons a 
+{
     display: inline-block;
     flex: 1;
     padding: 15px 24px;
@@ -55,65 +62,90 @@
                 filter 0.2s ease;
 }
 
-/* Solid saffron menu button */
-.menu-button {
+/* Menu button */
+.menu-button 
+{
     background-color: var(--saffron);
     color: var(--black);
 }
 
 /* Outlined online ordering button */
-.order-button {
+.order-button 
+{
     background-color: transparent;
     color: var(--seasalt);
 }
 
 /* Slightly enlarge both buttons during interaction */
 .welcome-buttons a:hover,
-.welcome-buttons a:focus-visible {
+.welcome-buttons a:focus-visible 
+{
     transform: scale(1.05);
 }
 
 /* Increase the brightness of the menu button */
 .menu-button:hover,
-.menu-button:focus-visible {
+.menu-button:focus-visible 
+{
     filter: brightness(1.15);
 }
 
 /* Fill the ordering button with saffron during interaction */
-.order-button:hover,
-.order-button:focus-visible {
+.order-button:hover, .order-button:focus-visible 
+{
     background-color: var(--saffron);
     color: var(--black);
 }
 
-/* Reserve space for the welcome photograph */
-.welcome-image {
+/* Reserve space for the welcome image */
+.welcome-image 
+{
     flex: 1;
+    min-width: 0;
 }
 
-/* Responsive homepage styling */
-@media (max-width: 768px) {
+/* Scale the photograph to fit its container */
+.welcome-image img 
+{
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
 
+/* Responsive styling for mobile */
+@media (max-width: 768px) 
+{
     /* Stack the welcome content and image vertically */
-    .welcome-section {
+    .welcome-section 
+    {
         flex-direction: column;
         padding: 30px;
         gap: 24px;
     }
 
     /* Center the introductory content */
-    .welcome-content {
+    .welcome-content 
+    {
         text-align: center;
         width: 100%;
     }
 
     /* Reduce the heading size on smaller screens */
-    .welcome-content h1 {
+    .welcome-content h1 
+    {
         font-size: 36px;
     }
 
     /* Stack the buttons vertically on mobile */
-    .welcome-buttons {
+    .welcome-buttons 
+    {
         flex-direction: column;
+    }
+
+    /* Allow the photograph to fill the available width on mobile */
+    .welcome-image 
+    {
+        width: 100%;
     }
 }
