@@ -43,11 +43,18 @@ nav
     align-items: center;
 }
 
-/* Style the company name in the navigation */
+/* Display the logo link as a block element */
 .brand 
 {
-    font-family: 'Italianno', cursive;
-    font-size: 36px;
+    display: block;
+}
+
+/* Set the logo width and maintain its original proportions */
+.brand img 
+{
+    width: 180px;
+    height: auto;
+    display: block;
 }
 
 /* Arrange navigation links horizontally and remove bullets */
