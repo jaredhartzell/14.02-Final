@@ -50,11 +50,18 @@ nav
 }
 
 /* Set the logo width and maintain its original proportions */
-.brand img 
-{
+.brand img {
     width: 180px;
     height: auto;
     display: block;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+/* Logo visual when hovered over or focused */
+.brand:hover img,
+.brand:focus-visible img {
+    transform: scale(1.03);
+    filter: brightness(1.15);
 }
 
 /* Arrange navigation links horizontally and remove bullets */
@@ -67,17 +74,19 @@ nav ul
     margin: 0;
 }
 
-/* Style navigation links */
-nav a 
-{
+/* Style navigation links and hover transitions */
+nav a {
     color: var(--seasalt);
     text-decoration: none;
+    display: inline-block;
+    transition: color 0.2s ease, transform 0.2s ease;
 }
 
-/* Highlight links when hovered over or keyboard-focused */
-nav a:hover, nav a:focus-visible 
-{
+/* Highlight navigation links on hover or focus */
+nav ul a:hover,
+nav ul a:focus-visible {
     color: var(--saffron);
+    transform: scale(1.05);
 }
 
 /* Add spacing and minimum height to page content */
