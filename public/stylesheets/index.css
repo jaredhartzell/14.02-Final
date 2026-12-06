@@ -120,8 +120,70 @@
     display: block;
 }
 
+/************************/
+/* INTRODUCTION SECTION */
+/************************/
+
+/* Style the company introduction section */
+.introduction-section
+{
+    background-color: var(--dark-green);
+    color: var(--seasalt);
+    padding: 60px 30px;
+    text-align: center;
+}
+
+/* Highlight the company's heritage */
+.introduction-subtitle
+{
+    color: var(--saffron);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Style the introduction heading */
+.introduction-section h2
+{
+    font-size: 36px;
+    margin: 20px 0;
+}
+
+/* Limit paragraph width and improve readability */
+.introduction-description
+{
+    max-width: 700px;
+    margin: 25px auto;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* Style the About Us navigation button */
+.story-button
+{
+    display: inline-block;
+    color: var(--seasalt);
+    border: 2px solid var(--saffron);
+    border-radius: 4px;
+    padding: 15px 30px;
+    margin-top: 10px;
+    text-decoration: none;
+    transition: transform 0.2s ease,
+                background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+/* Highlight the button during interaction */
+.story-button:hover,
+.story-button:focus-visible
+{
+    background-color: var(--saffron);
+    color: var(--black);
+    transform: scale(1.05);
+}
+
 /*****************************/
-/*** Mobile Device Section ***/
+/*** MOBILE DEVICE SECTION ***/
 /*****************************/
 
 /* Responsive styling for mobile */
@@ -174,6 +236,24 @@
     /* Reduce the section heading size on mobile */
     .featured-section h2 {
         font-size: 28px;
+    }
+
+    /* Reduce introduction section padding on mobile */
+    .introduction-section
+    {
+        padding: 30px 20px;
+    }
+
+    /* Reduce the introduction heading size */
+    .introduction-section h2
+    {
+        font-size: 28px;
+    }
+
+    /* Adjust paragraph size for smaller screens */
+    .introduction-description
+    {
+        font-size: 16px;
     }
 }
 
