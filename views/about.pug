@@ -1,11 +1,69 @@
 //- Inherits the shared website layout
 extends layout
 
-//- Defines the About Us page content
+//- Load the About Us stylesheet
+block styles
+  link(rel='stylesheet', href='/stylesheets/about.css')
+
 block content
 
-  //- Main heading for the About Us page
-  h1 About Us
+  //- Introduce the About Us page
+  section.about-heading
+    p.about-subtitle Family-owned since 1992
+    h1 Our Story
+    div.about-divider
+    p More than donuts. A downtown tradition.
 
-  //- Brief introduction to the company's history
-  p Downtown Donuts has been family-owned since 1992.
+  //- Introduce the company's history
+  section.story-section
+
+    //- Display a photograph of the donut shop
+    div.story-image
+      img(src='/images/donut-shop.png', alt='Warm and welcoming neighborhood donut shop interior')
+
+    //- History content
+    div.story-content
+      h2 A little sweetness since 1992.
+      div.about-divider
+
+      p For over three decades, Downtown Donuts has been bringing our community together over freshly made donuts and warm cups of coffee.
+      p As a family-owned business, we believe the little things make the biggest difference.
+
+  //- Company's values
+  section.values-section
+    h2 What makes us different
+    div.about-divider
+
+    //- Arrange company values into a grid
+    div.values-grid
+
+      article.value-item
+        h3 Family Owned
+        p A personal touch since 1992.
+
+      article.value-item
+        h3 Made Fresh
+        p Quality in every bite and sip.
+
+      article.value-item
+        h3 Community First
+        p Your neighborhood gathering place.
+
+  //- Display business location and opening hours
+  section.visit-section
+    h2 Come visit us.
+    div.about-divider
+
+    p 123 Main Street, Downtown
+
+    //- Display store hours
+    h3 Opening Hours
+    p Monday - Friday: 6 AM - 6 PM
+    p Saturday - Sunday: 7 AM - 4 PM
+
+    //- Display contact information
+    p
+      a(href='tel:5555555555') (555) 555-5555
+
+    //- Direct customers to the menu
+    a.visit-button(href='/menu') View Menu

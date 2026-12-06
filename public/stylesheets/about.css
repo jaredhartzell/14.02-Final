@@ -1,0 +1,221 @@
+/*****************/
+/* ABOUT HEADING */
+/*****************/
+
+/* Style the About Us page heading */
+.about-heading
+{
+    background-color: var(--dark-green);
+    color: var(--seasalt);
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* Highlight the company's founding year */
+.about-subtitle
+{
+    color: var(--saffron);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Style the main page heading */
+.about-heading h1
+{
+    font-size: 48px;
+    margin: 20px 0;
+}
+
+/* Decorative saffron divider */
+.about-divider
+{
+    width: 80px;
+    height: 2px;
+    background-color: var(--saffron);
+    margin: 20px auto;
+}
+
+/*****************/
+/* STORY SECTION */
+/*****************/
+
+/* Arrange the photograph and company history side by side */
+.story-section
+{
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    max-width: 1200px;
+    padding: 60px 30px;
+    margin: auto;
+}
+
+/* Allocate equal space for the image and text */
+.story-image,
+.story-content
+{
+    flex: 1;
+    min-width: 0;
+}
+
+/* Scale the photograph */
+.story-image img
+{
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    margin: auto;
+}
+
+/* Style the company history heading */
+.story-content h2
+{
+    font-size: 32px;
+}
+
+/* Align the divider with the text */
+.story-content .about-divider
+{
+    margin: 20px 0;
+}
+
+/* Improve paragraph readability */
+.story-content p
+{
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/******************/
+/* VALUES SECTION */
+/******************/
+
+/* Style the company values section */
+.values-section
+{
+    background-color: var(--dark-green);
+    color: var(--seasalt);
+    padding: 60px 30px;
+    text-align: center;
+}
+
+/* Arrange the company values into three columns */
+.values-grid
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: 40px auto 0;
+}
+
+/* Style the individual value headings */
+.value-item h3
+{
+    color: var(--saffron);
+    font-size: 22px;
+}
+
+/* Improve readability of value descriptions */
+.value-item p
+{
+    line-height: 1.6;
+}
+
+/*****************/
+/* VISIT SECTION */
+/*****************/
+
+/* Center the business information */
+.visit-section
+{
+    text-align: center;
+    padding: 60px 30px;
+}
+
+/* Style the contact link */
+.visit-section p a
+{
+    color: var(--black);
+}
+
+/* Style the menu button */
+.visit-button
+{
+    display: inline-block;
+    background-color: var(--dark-green);
+    color: var(--seasalt);
+    border: 2px solid var(--dark-green);
+    border-radius: 4px;
+    padding: 15px 30px;
+    margin-top: 20px;
+    text-decoration: none;
+    transition: transform 0.2s ease,
+                background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+/* Highlight the button during interaction */
+.visit-button:hover,
+.visit-button:focus-visible
+{
+    background-color: var(--saffron);
+    color: var(--black);
+    transform: scale(1.05);
+}
+
+/*****************************/
+/*** Mobile Device Section ***/
+/*****************************/
+
+@media (max-width: 768px)
+{
+    /* Reduce the main heading size */
+    .about-heading h1
+    {
+        font-size: 36px;
+    }
+
+    /* Stack the photograph and company history */
+    .story-section
+    {
+        flex-direction: column;
+        gap: 24px;
+        padding: 30px 20px;
+    }
+
+    /* Center the company history */
+    .story-content
+    {
+        text-align: center;
+    }
+
+    /* Center the decorative divider */
+    .story-content .about-divider
+    {
+        margin: 20px auto;
+    }
+
+    /* Reduce paragraph size */
+    .story-content p
+    {
+        font-size: 16px;
+    }
+
+    /* Stack company values vertically */
+    .values-grid
+    {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* Reduce section padding */
+    .values-section,
+    .visit-section
+    {
+        padding: 30px 20px;
+    }
+}
