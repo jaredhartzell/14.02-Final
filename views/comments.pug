@@ -62,7 +62,26 @@ block content
 
       //- Container for comments retrieved from the database
       div#comments-list
-        p.no-comments No comments yet. Be the first to leave one!
+
+        //- Check whether any customer comments exist
+        if comments && comments.length > 0
+
+          //- Iterate through each customer comment
+          each customerComment in comments
+            article.comment-item
+
+              //- Display the customer's name and submission date
+              div.comment-header
+                h3= customerComment.name
+                time.comment-date= customerComment.created_at.toLocaleDateString()
+
+              //- Display the customer's comment
+              p.comment-text= customerComment.comment
+
+        else
+
+          //- Display a message when no comments exist
+          p.no-comments No comments yet. Be the first to leave one!
 
       //- Container for pagination controls
       nav#pagination(aria-label='Comments pagination')
