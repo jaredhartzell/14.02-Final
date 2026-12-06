@@ -183,6 +183,52 @@
     border-radius: 8px;
 }
 
+/* Style individual customer coment cards */
+.comment-item
+{
+    background-color: white;
+    border: 1px solid var(--cool-gray);
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+/* Arrange the customer name and date horizontally */
+.comment-header
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+/* Style the customer's name */
+.comment-header h3
+{
+    color: var(--dark-green);
+    font-size: 18px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Style the comment submission date */
+.comment-date
+{
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* Improve readability of customer comments */
+.comment-text
+{
+    color: var(--black);
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
 /*****************************/
 /*** Mobile Device Section ***/
 /*****************************/
@@ -212,5 +258,19 @@
     .customer-comments h2
     {
         font-size: 24px;
+    }
+
+    /* Stack the customer's name and date on mobile */
+    .comment-header
+    {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    /* Reduce comment card padding on mobile */
+    .comment-item
+    {
+        padding: 20px;
     }
 }
