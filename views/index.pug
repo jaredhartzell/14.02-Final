@@ -90,3 +90,31 @@ block content
 
     //- Direct customers to the About Us page
     a.story-button(href='/about') Our Story
+
+
+  //- Display available online ordering services
+  section#online-ordering.ordering-section
+
+    //- Introduce the online ordering options
+    h2 Sweetness delivered.
+    div.section-divider
+    p Enjoy your favorite donuts and coffee from the comfort of your home.
+
+    //- Arrange delivery services in a grid
+    div.ordering-grid
+
+      //- DoorDash ordering option
+      article.ordering-item
+        img(src='/images/doordash.png', alt='DoorDash logo')
+        p Fresh favorites delivered to your door.
+
+        //- Open DoorDash in a new browser tab
+        a.delivery-button(href='https://www.doordash.com/', target='_blank', rel='noopener noreferrer') Order with DoorDash
+
+      //- Uber Eats ordering option
+      article.ordering-item
+        img(src='/images/ubereats.png', alt='Uber Eats logo')
+        p Your morning favorites, wherever you are.
+
+        //- Open Uber Eats in a new browser tab
+        a.delivery-button(href='https://www.ubereats.com/', target='_blank', rel='noopener noreferrer') Order with Uber Eats

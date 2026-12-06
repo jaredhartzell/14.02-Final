@@ -13,6 +13,21 @@
     padding: 60px;
 }
 
+/* Smoothly scroll to internal page destinations */
+html
+{
+    scroll-behavior: smooth;
+}
+
+/* Disable smooth scrolling for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce)
+{
+    html
+    {
+        scroll-behavior: auto;
+    }
+}
+
 /* Allocate space for the introductory content */
 .welcome-content 
 {
@@ -182,6 +197,88 @@
     transform: scale(1.05);
 }
 
+/***************************/
+/* ONLINE ORDERING SECTION */
+/***************************/
+
+/* Style the online ordering section */
+.ordering-section
+{
+    padding: 60px 30px;
+    text-align: center;
+}
+
+/* Style the ordering section heading */
+.ordering-section h2
+{
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+/* Arrange delivery services into two equal columns */
+.ordering-grid
+{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+/* Style individual delivery service cards */
+.ordering-item
+{
+    background-color: var(--seasalt);
+    border: 1px solid var(--cool-gray);
+    border-radius: 8px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Maintain consistent delivery service logo sizes */
+.ordering-item img
+{
+    width: 100%;
+    max-width: 200px;
+    height: 80px;
+    object-fit: contain;
+}
+
+/* Style delivery service descriptions */
+.ordering-item p
+{
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+/* Style the delivery service buttons */
+.delivery-button
+{
+    display: inline-block;
+    background-color: var(--dark-green);
+    color: var(--seasalt);
+    border: 2px solid var(--dark-green);
+    border-radius: 4px;
+    padding: 15px 20px;
+    width: 100%;
+    margin-top: auto;
+    text-decoration: none;
+    transition: transform 0.2s ease,
+                background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+/* Highlight delivery buttons during interaction */
+.delivery-button:hover,
+.delivery-button:focus-visible
+{
+    background-color: var(--saffron);
+    color: var(--black);
+    transform: scale(1.05);
+}
+
 /*****************************/
 /*** MOBILE DEVICE SECTION ***/
 /*****************************/
@@ -254,6 +351,25 @@
     .introduction-description
     {
         font-size: 16px;
+    }
+
+    /* Reduce ordering section padding on mobile */
+    .ordering-section
+    {
+        padding: 30px 15px;
+    }
+
+    /* Stack delivery service cards vertically */
+    .ordering-grid
+    {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+
+    /* Reduce the ordering section heading size */
+    .ordering-section h2
+    {
+        font-size: 28px;
     }
 }
 
