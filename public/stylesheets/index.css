@@ -1,3 +1,7 @@
+/*******************/
+/* WELCOME SECTION */
+/*******************/
+
 /* Arrange the welcome text and image side by side */
 .welcome-section 
 {
@@ -110,11 +114,15 @@
 .welcome-image img 
 {
     width: 100%;
-    max-width: 840px;
+    max-width: 620px;
     height: auto;
     border-radius: 8px;
     display: block;
 }
+
+/*****************************/
+/*** Mobile Device Section ***/
+/*****************************/
 
 /* Responsive styling for mobile */
 @media (max-width: 768px) 
@@ -146,9 +154,106 @@
         flex-direction: column;
     }
 
-    /* Allow the photograph to fill the available width on mobile */
+    /* Allow the image to fill the available width on mobile */
     .welcome-image 
     {
         width: 100%;
     }
+
+    /* Reduce featured section padding on mobile */
+    .featured-section {
+        padding: 30px 15px;
+    }
+
+    /* Stack product categories vertically on mobile */
+    .featured-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+
+    /* Reduce the section heading size on mobile */
+    .featured-section h2 {
+        font-size: 28px;
+    }
+}
+
+/********************************/
+/*** Featured Product Section ***/
+/********************************/
+
+/* Style the featured product section */
+.featured-section 
+{
+    padding: 60px 30px;
+    text-align: center;
+}
+
+/* Style the featured section heading */
+.featured-section h2 
+{
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+/* Add a decorative saffron divider */
+.section-divider 
+{
+    width: 80px;
+    height: 2px;
+    background-color: var(--saffron);
+    margin: 20px auto;
+}
+
+/* Arrange featured products into three equal columns */
+.featured-grid 
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+/* Display product images at consistent dimensions */
+.featured-item img 
+{
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Style product category headings */
+.featured-item h3 
+{
+    font-size: 22px;
+    margin: 20px 0 10px;
+}
+
+/* Improve readability of product descriptions */
+.featured-item p 
+{
+    line-height: 1.6;
+}
+
+/* Style the full menu navigation button */
+.full-menu-button 
+{
+    display: inline-block;
+    background-color: var(--dark-green);
+    color: var(--seasalt);
+    padding: 15px 30px;
+    border: 2px solid var(--dark-green);
+    border-radius: 4px;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Highlight the menu button during interaction */
+.full-menu-button:hover,
+.full-menu-button:focus-visible 
+{
+    background-color: var(--saffron);
+    color: var(--black);
+    transform: scale(1.05);
 }

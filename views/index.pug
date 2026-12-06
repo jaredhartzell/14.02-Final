@@ -36,3 +36,35 @@ block content
     div.welcome-image
       img(src='/images/homepage-image.png', alt='Fresh donuts served with a hot cappuccino on a glossy wood table.')
 
+
+  //- Featured section showcases product categories below the welcome section
+  section.featured-section
+
+    //- Introduce the featured products
+    h2 Made fresh. Made for you.
+    div.section-divider
+    p Find a new favorite or enjoy a timeless classic.
+
+    //- Arrange product categories in a grid
+    div.featured-grid
+
+      //- Classic donut category
+      article.featured-item
+        img(src='/images/classic-donuts.png', alt='Classic glazed and powdered donuts')
+        h3 Classic Donuts
+        p Timeless favorites made fresh daily.
+
+      //- Specialty donut category
+      article.featured-item
+        img(src='/images/specialty-donuts.png', alt='Assorted gourmet specialty donuts')
+        h3 Specialty Donuts
+        p A little something extra for your sweet tooth.
+
+      //- Coffee category
+      article.featured-item
+        img(src='/images/coffee.png', alt='Fresh cappuccino with decorative latte art')
+        h3 Fresh Coffee
+        p The perfect pairing for your favorite donut.
+
+    //- Direct customers to the full menu
+    a.full-menu-button(href='/menu') View Full Menu
