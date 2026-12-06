@@ -102,12 +102,15 @@
 {
     flex: 1;
     min-width: 0;
+    display: flex;
+    justify-content: center;
 }
 
-/* Scale the photograph to fit its container */
+/* Scale the image to fit its container */
 .welcome-image img 
 {
     width: 100%;
+    max-width: 840px;
     height: auto;
     border-radius: 8px;
     display: block;
