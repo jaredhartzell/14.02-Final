@@ -1,0 +1,109 @@
+/****************/
+/* MENU HEADING */
+/****************/
+
+/* Style the menu page heading section */
+.menu-heading
+{
+    background-color: var(--dark-green);
+    color: var(--seasalt);
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* Style the main heading */
+.menu-heading h1
+{
+    font-size: 48px;
+    margin: 0;
+}
+
+/* Decorative saffron divider */
+.menu-divider
+{
+    width: 80px;
+    height: 2px;
+    background-color: var(--saffron);
+    margin: 20px auto;
+}
+
+/****************/
+/* MENU SECTION */
+/****************/
+
+/* Center the menu content */
+.menu-section
+{
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* Display the embedded PDF */
+.menu-pdf
+{
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    height: 1000px;
+    margin: 0 auto 30px;
+    border: 1px solid var(--cool-gray);
+    border-radius: 8px;
+}
+
+/* Style the menu and ordering buttons */
+.pdf-button
+{
+    display: inline-block;
+    background-color: var(--dark-green);
+    color: var(--seasalt);
+    padding: 15px 30px;
+    margin: 10px;
+    border: 2px solid var(--dark-green);
+    border-radius: 4px;
+    text-decoration: none;
+    transition: transform 0.2s ease,
+                background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+/* Highlight buttons during interaction */
+.pdf-button:hover,
+.pdf-button:focus-visible
+{
+    background-color: var(--saffron);
+    color: var(--black);
+    transform: scale(1.05);
+}
+
+/*************************/
+/* MOBILE DEVICE SECTION */
+/*************************/
+
+@media (max-width: 768px)
+{
+    /* Reduce the heading size on mobile */
+    .menu-heading h1
+    {
+        font-size: 36px;
+    }
+
+    /* Reduce menu section padding */
+    .menu-section
+    {
+        padding: 20px 10px;
+    }
+
+    /* Adjust the PDF viewer height */
+    .menu-pdf
+    {
+        height: 600px;
+    }
+
+    /* Stack the buttons vertically */
+    .pdf-button
+    {
+        display: block;
+        margin: 15px auto;
+        max-width: 400px;
+    }
+}

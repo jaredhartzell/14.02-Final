@@ -1,11 +1,30 @@
 //- Inherits the shared website layout
 extends layout
 
+//- Load the menu page stylesheet
+block styles
+  link(rel='stylesheet', href='/stylesheets/menu.css')
+
 //- Defines the menu page content
 block content
 
-  //- Main heading for the menu page
-  h1 Our Menu
+  //- Introduce the menu page
+  section.menu-heading
+    h1 Our Menu
+    div.menu-divider
+    p Something sweet for every craving.
 
-  //- Brief description of available products
-  p Explore our selection of donuts and coffee.
+  //- Display the provided PDF menu
+  section.menu-section
+
+    //- Embed the PDF using an iframe
+    iframe.menu-pdf(
+      src='/documents/downtown_donuts_menu.pdf'
+      title='Downtown Donuts food and drink menu'
+    )
+
+    //- Allow customers to open the PDF separately
+    a.pdf-button(href='/documents/downtown_donuts_menu.pdf', target='_blank', rel='noopener noreferrer') Open Full Menu PDF
+
+    //- Direct customers to the online ordering section
+    a.pdf-button(href='/#online-ordering') Order Online
