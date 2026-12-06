@@ -1,11 +1,68 @@
 //- Inherits the shared website layout
 extends layout
 
-//- Defines the customer comments page content
+//- Load the comments page stylesheet
+block styles
+  link(rel='stylesheet', href='/stylesheets/comments.css')
+
+//- Defines the comments page content
 block content
 
-  //- Main heading for the comments page
-  h1 Customer Comments
+  //- Introduce the customer comments page
+  section.comments-heading
+    h1 We'd love to hear from you.
+    div.comments-divider
+    p Share your experience at Downtown Donuts.
 
-  //- Encourages customers to share feedback
-  p Share your experience with Downtown Donuts.
+  //- Contains the submission form and customer comments
+  section.comments-section
+
+    //- Customer comment submission form
+    div.comment-form-container
+      h2 Leave a Comment
+      p Tell us about your visit. Your feedback helps us grow.
+
+      form#comment-form(method='POST', action='/comments')
+
+        //- Customer name input
+        div.form-group
+          label(for='name') Your Name
+          input#name(
+            type='text'
+            name='name'
+            placeholder='Enter your name'
+            maxlength='100'
+            required
+          )
+
+        //- Customer comment input
+        div.form-group
+          label(for='comment') Your Comment
+          textarea#comment(
+            name='comment'
+            placeholder='Share your experience...'
+            maxlength='1000'
+            rows='6'
+            required
+          )
+
+          //- Display the current character count
+          p#character-count 0 / 1000 characters
+
+        //- Display submission success or error messages
+        p#form-message(role='status')
+
+        //- Submit the customer comment
+        button#submit-button(type='submit') Submit Comment
+
+    //- Display previously submitted customer comments
+    div.customer-comments
+      h2 What our customers are saying
+      div.comments-divider
+
+      //- Container for comments retrieved from the database
+      div#comments-list
+        p.no-comments No comments yet. Be the first to leave one!
+
+      //- Container for pagination controls
+      nav#pagination(aria-label='Comments pagination')

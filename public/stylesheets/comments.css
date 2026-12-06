@@ -1,0 +1,216 @@
+/********************/
+/* COMMENTS HEADING */
+/********************/
+
+/* Style the comments page heading */
+.comments-heading
+{
+    background-color: var(--dark-green);
+    color: var(--seasalt);
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* Style the main page heading */
+.comments-heading h1
+{
+    font-size: 48px;
+    margin: 20px 0;
+}
+
+/* Decorative saffron divider */
+.comments-divider
+{
+    width: 80px;
+    height: 2px;
+    background-color: var(--saffron);
+    margin: 20px auto;
+}
+
+/********************/
+/* COMMENTS SECTION */
+/********************/
+
+/* Center the comments page content */
+.comments-section
+{
+    max-width: 900px;
+    margin: auto;
+    padding: 60px 30px;
+}
+
+/**********************/
+/* COMMENT SUBMISSION */
+/**********************/
+
+/* Style the comment form container */
+.comment-form-container
+{
+    background-color: var(--seasalt);
+    border: 1px solid var(--cool-gray);
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 50px;
+}
+
+/* Style the form heading */
+.comment-form-container h2
+{
+    font-size: 28px;
+    margin-top: 0;
+    color: var(--dark-green);
+}
+
+/* Improve paragraph readability */
+.comment-form-container p
+{
+    line-height: 1.6;
+}
+
+/* Add spacing between form fields */
+.form-group
+{
+    margin-top: 25px;
+}
+
+/* Display form labels above their inputs */
+.form-group label
+{
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Apply consistent styling to both input fields */
+.form-group input,
+.form-group textarea
+{
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--cool-gray);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 16px;
+    background-color: white;
+    color: var(--black);
+}
+
+/* Allow the comment field to expand vertically */
+.form-group textarea
+{
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Highlight the currently selected input */
+.form-group input:focus,
+.form-group textarea:focus
+{
+    outline: 2px solid var(--saffron);
+    border-color: var(--dark-green);
+}
+
+/* Style the comment character counter */
+#character-count
+{
+    font-size: 14px;
+    color: var(--black);
+    text-align: right;
+    margin-top: 5px;
+}
+
+/* Reserve space for form feedback when needed */
+#form-message:empty
+{
+    display: none;
+}
+
+/* Style the comment submission button */
+#submit-button
+{
+    width: 100%;
+    background-color: var(--dark-green);
+    color: var(--seasalt);
+    border: 2px solid var(--dark-green);
+    border-radius: 4px;
+    padding: 15px 30px;
+    margin-top: 20px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+/* Highlight the submission button during interaction */
+#submit-button:hover,
+#submit-button:focus-visible
+{
+    background-color: var(--saffron);
+    color: var(--black);
+}
+
+/* Indicate that a submission is being processed */
+#submit-button:disabled
+{
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/*********************/
+/* CUSTOMER COMMENTS */
+/*********************/
+
+/* Style the customer comments heading */
+.customer-comments h2
+{
+    color: var(--dark-green);
+    font-size: 28px;
+}
+
+/* Align the divider with the heading */
+.customer-comments .comments-divider
+{
+    margin: 20px 0;
+}
+
+/* Style the message shown when no comments exist */
+.no-comments
+{
+    text-align: center;
+    padding: 30px 15px;
+    border: 1px solid var(--cool-gray);
+    border-radius: 8px;
+}
+
+/*****************************/
+/*** Mobile Device Section ***/
+/*****************************/
+
+@media (max-width: 768px)
+{
+    /* Reduce the main page heading size */
+    .comments-heading h1
+    {
+        font-size: 36px;
+    }
+
+    /* Reduce the comments section padding */
+    .comments-section
+    {
+        padding: 30px 15px;
+    }
+
+    /* Reduce the form container padding */
+    .comment-form-container
+    {
+        padding: 20px;
+    }
+
+    /* Reduce secondary heading sizes */
+    .comment-form-container h2,
+    .customer-comments h2
+    {
+        font-size: 24px;
+    }
+}
