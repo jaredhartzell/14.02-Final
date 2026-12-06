@@ -50,7 +50,7 @@ block content
           p#character-count 0 / 1000 characters
 
         //- Display submission success or error messages
-        p#form-message(role='status')
+        p#form-message(role='status', class=messageType)= message
 
         //- Submit the customer comment
         button#submit-button(type='submit') Submit Comment
@@ -63,8 +63,12 @@ block content
       //- Container for comments retrieved from the database
       div#comments-list
 
+        //- Check whether the database is unavailable
+        if databaseError
+          p.no-comments Customer comments are temporarily unavailable.
+
         //- Check whether any customer comments exist
-        if comments && comments.length > 0
+        else if comments && comments.length > 0
 
           //- Iterate through each customer comment
           each customerComment in comments
