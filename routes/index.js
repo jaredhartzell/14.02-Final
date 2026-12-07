@@ -55,16 +55,25 @@ router.get('/comments', function(req, res, next)
             break;
     }
 
-    // Retrieve the 10 most recent customer comments
-    var sql = 'SELECT * FROM comments ORDER BY created_at DESC, id DESC LIMIT 10';
+    // Determine the requested page number
+    var page = Number(req.query.page);
+    var commentsPerPage = 10;
 
-    // Execute the database query
-    req.db.query(sql, function(err, results)
+    // Default to page one if the requested page is invalid
+    if (!Number.isSafeInteger(page) || page < 1)
+    {
+        page = 1;
+    }
+
+    // Count the total number of customer comments
+    var countSql = 'SELECT COUNT(*) AS total FROM comments';
+
+    req.db.query(countSql, function(err, results)
     {
         // Handle database query errors
         if (err)
         {
-            console.error('Error retrieving comments:', err);
+            console.error('Error counting comments:', err);
 
             return res.status(503).render('comments',
             {
@@ -76,14 +85,55 @@ router.get('/comments', function(req, res, next)
             });
         }
 
-        // Render the comments page with records and feedback
-        res.render('comments',
+        // Calculate the total number of pages
+        var totalComments = results[0].total;
+        var totalPages = Math.ceil(totalComments / commentsPerPage);
+
+        // Ensure at least one page exists
+        totalPages = Math.max(1, totalPages);
+
+        // Prevent navigation beyond the last available page
+        if (page > totalPages)
         {
-            title: 'Customer Comments',
-            comments: results,
-            message: message,
-            messageType: messageType,
-            databaseError: false
+            page = totalPages;
+        }
+
+        // Calculate how many records to skip
+        var offset = (page - 1) * commentsPerPage;
+
+        // Retrieve comments for the requested page
+        var sql = 'SELECT * FROM comments ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?';
+
+        req.db.query(sql, [commentsPerPage, offset], function(err, results)
+        {
+            // Handle database query errors
+            if (err)
+            {
+                console.error('Error retrieving comments:', err);
+
+                return res.status(503).render('comments',
+                {
+                    title: 'Customer Comments',
+                    comments: [],
+                    message: 'Comments are temporarily unavailable. Please try again later.',
+                    messageType: 'error',
+                    databaseError: true
+                });
+            }
+
+            // Render the comments page with pagination information
+            res.render('comments',
+            {
+                title: 'Customer Comments',
+                comments: results,
+                message: message,
+                messageType: messageType,
+                databaseError: false,
+                currentPage: page,
+                totalPages: totalPages,
+                totalComments: totalComments,
+                commentsPerPage: commentsPerPage
+            });
         });
     });
 });

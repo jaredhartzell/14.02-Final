@@ -255,6 +255,59 @@
     white-space: pre-wrap;
 }
 
+/**********************/
+/* PAGINATION SECTION */
+/**********************/
+
+/* Display the current range of comments */
+.pagination-summary
+{
+    text-align: center;
+    font-size: 14px;
+    margin: 30px 0 15px;
+}
+
+/* Arrange pagination buttons horizontally */
+#pagination
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Style individual pagination buttons */
+.pagination-button
+{
+    display: inline-block;
+    background-color: var(--seasalt);
+    color: var(--dark-green);
+    border: 1px solid var(--dark-green);
+    border-radius: 4px;
+    padding: 10px 15px;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+/* Highlight pagination links during interaction */
+a.pagination-button:hover,
+a.pagination-button:focus-visible
+{
+    background-color: var(--saffron);
+    color: var(--black);
+}
+
+/* Highlight the currently selected page */
+.pagination-button.active
+{
+    background-color: var(--dark-green);
+    color: var(--seasalt);
+}
+
 /*****************************/
 /*** Mobile Device Section ***/
 /*****************************/
@@ -298,5 +351,19 @@
     .comment-item
     {
         padding: 20px;
+    }
+
+    /* Keep pagination buttons horizontal on mobile */
+    #pagination
+    {
+        flex-direction: row;
+        gap: 6px;
+    }
+
+    /* Reduce pagination button sizes on mobile */
+    .pagination-button
+    {
+        padding: 8px 10px;
+        font-size: 14px;
     }
 }

@@ -87,8 +87,32 @@ block content
           //- Display a message when no comments exist
           p.no-comments No comments yet. Be the first to leave one!
 
-      //- Container for pagination controls
-      nav#pagination(aria-label='Comments pagination')
+      //- Display pagination when more than one page exists
+      if !databaseError && totalPages > 1
+
+        //- Display the current range of comments
+        p.pagination-summary
+          | Showing comments #{(currentPage - 1) * commentsPerPage + 1}
+          | - #{Math.min(currentPage * commentsPerPage, totalComments)}
+          | of #{totalComments}
+
+        //- Display pagination navigation
+        nav#pagination(aria-label='Comments pagination')
+
+          //- Navigate to the previous page
+          if currentPage > 1
+            a.pagination-button(href='/comments?page=' + (currentPage - 1) + '#comments-list') Previous
+
+          //- Generate numbered page links
+          - for (var i = 1; i <= totalPages; i++)
+            if i === currentPage
+              span.pagination-button.active(aria-current='page')= i
+            else
+              a.pagination-button(href='/comments?page=' + i + '#comments-list')= i
+
+          //- Navigate to the next page
+          if currentPage < totalPages
+            a.pagination-button(href='/comments?page=' + (currentPage + 1) + '#comments-list') Next
 
   //- Load the customer comments JavaScript after form elements are created
   script(src='/javascripts/comments.js')
