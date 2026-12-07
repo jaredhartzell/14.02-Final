@@ -17,6 +17,21 @@
     box-sizing: border-box;
 }
 
+/* Smoothly scroll to internal page destinations */
+html
+{
+    scroll-behavior: smooth;
+}
+
+/* Disable smooth scrolling for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce)
+{
+    html
+    {
+        scroll-behavior: auto;
+    }
+}
+
 /* Global website styling */
 body 
 {

@@ -13,21 +13,6 @@
     padding: 60px;
 }
 
-/* Smoothly scroll to internal page destinations */
-html
-{
-    scroll-behavior: smooth;
-}
-
-/* Disable smooth scrolling for users who prefer reduced motion */
-@media (prefers-reduced-motion: reduce)
-{
-    html
-    {
-        scroll-behavior: auto;
-    }
-}
-
 /* Allocate space for the introductory content */
 .welcome-content 
 {
